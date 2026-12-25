@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carta Especial para Ti</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+    --primario: #ffffff;
+    --fondo: #f6f6f6;
+
+    /* COLOR DEL SOBRE */
+    --fondo-sobre: #861043;
+    --solapa-sobre: #6f0d36;
+    --cuerpo-sobre: #4D0218;
+
+    --sombra: rgba(0, 0, 0, 0.25);
+
+    --texto: #020618;
+    --dorado: #d4af37;
+    --rojo: #b11226;
+}
+
+
+        body {
+            background: var(--fondo);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            height: 100vh;
+            font-family: Arial, sans-serif;
+            overflow: hidden;
+        }
+
+        h1 {
+            font-family: "Pacifico", cursive;
+            font-size: 44px;
+            margin-bottom: 30px;
+            color: #020618;
+        }
+
+        .contenedor {
+            width: 400px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .envoltura-sobre {
+            position: relative;
+            background-color: var(--fondo-sobre);
+            box-shadow: 0 15px 40px var(--sombra);
+            border-radius: 12px;
+        }
+
+        .sobre {
+            position: relative;
+            width: 400px;
+            height: 300px;
+            cursor: pointer;
+        }
+
+        .sobre::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 4;
+            border-top: 180px solid var(--solapa-sobre);
+            border-right: 200px solid transparent;
+            border-left: 200px solid transparent;
+            transform-origin: top;
+            transition: all 0.5s ease-in-out 0.7s;
+            border-radius: 12px;
+        }
+
+        .solapa-derecha,
+        .solapa-izquierda {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-color: var(--cuerpo-sobre);
+            border-radius: 12px;
+        }
+
+        .solapa-derecha {
+            clip-path: polygon(100% 0, 0 100%, 100% 100%);
+        }
+
+        .solapa-izquierda {
+            clip-path: polygon(0 0, 0 100%, 100% 100%);
+        }
+
+        .carta {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--primario);
+            box-shadow: 0 10px 30px var(--sombra);
+            padding: 20px;
+            border-radius: 12px;
+            display: none;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .contenido {
+            font-family: "Georgia", serif;
+            color: var(--texto);
+            text-align: left;
+            font-size: 16px;
+            border: 2px dashed var(--dorado);
+            padding: 15px;
+            height: 100%;
+            line-height: 1.6;
+            overflow-y: auto;
+            background: #fffdf7;
+        }
+
+        .contenido strong {
+            color: var(--rojo);
+        }
+
+        .spider-sello {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 45px;
+            transform: translate(-50%, -50%);
+            z-index: 999;
+            cursor: pointer;
+            transition: transform 0.5s ease-in-out 1s;
+        }
+
+        .abierto .sobre::before {
+            transform: rotateX(180deg);
+            z-index: 0;
+        }
+
+        .abierto .spider-sello {
+            transform: translate(-50%, -50%) rotate(90deg);
+        }
+
+        .carta.mostrar-carta {
+            transform: translateY(-290px);
+        }
+
+        .carta.cerrando-carta {
+            transform: translateY(-290px);
+        }
+
+        .carta.abierta {
+            z-index: 10000;
+        }
+
+        .envoltura-sobre.desactivar-sobre .sobre::before {
+            pointer-events: none;
+        }
+
+        /* ❄️ NIEVE ❄️ */
+        .nieve {
+            position: fixed;
+            top: -10px;
+            opacity: 0.8;
+            animation: caer linear infinite;
+            pointer-events: none;
+            z-index: 1;
+            user-select: none;
+        }
+
+        @keyframes caer {
+            to {
+                transform: translateY(110vh);
+            }
+        }
+
+        /* 📱 RESPONSIVE PARA CELULARES */
+@media (max-width: 480px) {
+
+    body {
+        padding: 10px;
+        height: auto;
+    }
+
+    h1 {
+        font-size: 30px;
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    .contenedor {
+        width: 100%;
+        max-width: 320px;
+    }
+
+    .sobre {
+        width: 320px;
+        height: 240px;
+    }
+
+    .envoltura-sobre {
+        border-radius: 10px;
+    }
+
+    .sobre::before {
+        border-top: 140px solid var(--solapa-sobre);
+        border-right: 160px solid transparent;
+        border-left: 160px solid transparent;
+    }
+
+    .carta {
+        padding: 12px;
+    }
+
+    .contenido {
+        font-size: 14px;
+        padding: 12px;
+        line-height: 1.5;
+    }
+
+    .spider-sello {
+        width: 35px;
+    }
+
+    /* Ajuste de subida de carta */
+    .carta.mostrar-carta,
+    .carta.cerrando-carta {
+        transform: translateY(-230px);
+    }
+}
+/* 📱 RESPONSIVE PARA CELULARES */
+@media (max-width: 480px) {
+
+    body {
+        padding: 10px;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    h1 {
+        font-size: 30px;
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    .contenedor {
+        width: 100%;
+        max-width: 320px;
+    }
+
+    .sobre {
+        width: 320px;
+        height: 240px;
+    }
+
+    .sobre::before {
+        border-top: 140px solid var(--solapa-sobre);
+        border-right: 160px solid transparent;
+        border-left: 160px solid transparent;
+    }
+
+    .carta {
+        padding: 12px;
+    }
+
+    .contenido {
+        font-size: 14px;
+        padding: 12px;
+        line-height: 1.5;
+    }
+
+    .spider-sello {
+        width: 35px;
+    }
+
+    .carta.mostrar-carta,
+    .carta.cerrando-carta {
+        transform: translateY(-230px);
+    }
+}
+
+.imagen-final {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.imagen-final img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+
+    .imagen-final img {
+    max-height: 30vh;
+    mix-blend-mode: multiply;
+}
+
+    </style>
+</head>
+
+<body>
+
+<h1><em>"Para mi pequeña kika"</em></h1>
+
+
+<div class="contenedor">
+    <div class="envoltura-sobre">
+        <div class="sobre">
+            <div class="solapa-derecha"></div>
+            <div class="solapa-izquierda"></div>
+            <img src="spider-removebg-preview.png" class="spider-sello">
+        </div>
+
+        <div class="carta">
+            <div class="contenido">
+                <p>
+<strong>Para mi bella dama Ericka,</strong><br><br>
+
+<strong>Feliz Navidad, mi amor.</strong><br><br>
+
+Amor, ¿sabes qué hace que esta Navidad sea diferente y mucho más especial que todas las demás? No son las luces que iluminan las calles, ni los regalos que esperan debajo del árbol, ni siquiera las canciones navideñas que llenan el ambiente de alegría. <strong>Eres tú.</strong> Saber que existes, que estás en este mundo y que, entre tantos millones de personas, tuve <strong>la inmensa fortuna de coincidir contigo</strong>.<br><br>
+
+Y hay algo que hace que esta Navidad tenga un significado todavía más bonito para mí: esta es <strong>nuestra segunda Navidad compartiendo juntos</strong>. Si me pongo a pensar, me llena de alegría recordar que hace un año ya compartíamos estas fechas, aunque nuestra historia todavía no tuviera el nombre que tiene hoy. Desde entonces han pasado muchas cosas, hemos vivido momentos que nos han acercado y, poco a poco, aquello tan bonito que existía entre nosotros se convirtió en lo que hoy tenemos. Ahora que estamos tan cerca de cumplir <strong>nuestro primer año como pareja</strong>, me emociona mirar atrás y darme cuenta de todo lo que hemos construido. Y lo más bonito es saber que esta no será nuestra última Navidad juntos, sino <strong>apenas una de tantas que nos esperan</strong>. Porque quiero seguir compartiendo estas fechas contigo, creando nuevos recuerdos, viviendo nuevas experiencias y celebrando cada año que tengamos la fortuna de caminar juntos.<br><br>
+
+A veces me pongo a pensar en todas las personas que existen, en los caminos que pudieron cruzarse con el mío y en lo increíble que resulta que, entre tantas posibilidades, <strong>la vida me haya dado la oportunidad de conocerte</strong>. Y hoy puedo decirte que tenerte en mi vida es algo que agradezco profundamente. Porque compartir mis días contigo, conocer cada vez más de ti y saber que estamos construyendo <strong>nuestra propia historia</strong> es algo que le da un significado muy especial a mi vida.<br><br>
+
+Como siempre lo he dicho, me gustaría que pudieras <strong>verte por un instante a través de mis ojos</strong>, porque entonces entenderías por qué eres tan especial para mí, lo maravillosa que eres y todo lo bonito que encuentro en ti. Y así lograrás comprender cuánto significas para mí, cuánto te amo y por qué <strong>mi corazón te elige cada día</strong>. Tienes una manera muy bonita de hacer más especiales mis días, de regalarme sonrisas sin siquiera intentarlo y de convertir los momentos más sencillos en recuerdos que quiero conservar para siempre.<br><br>
+
+Quiero que sepas que <strong>no tienes que ser fuerte todo el tiempo para merecer amor</strong>. No tienes que ocultar tus tristezas, tus inseguridades ni tus días malos. Quiero conocerte en <strong>todas tus versiones</strong>, incluso en aquellas que todavía estás aprendiendo a aceptar. Quiero ser esa persona con la que puedas sentirte tranquila, escuchada, comprendida y libre de ser tú misma, sin miedo a ser juzgada.<br><br>
+
+Quiero que tengas la certeza de que mi amor por ti no se queda únicamente en palabras bonitas. Cada día que comparto contigo es una oportunidad para demostrarte lo importante que eres para mí y lo mucho que valoro tenerte en mi vida. <strong>Te elijo</strong> con todo lo que eso significa, con la responsabilidad de cuidar nuestra relación, aprender de nuestros errores, crecer juntos y seguir construyendo algo cada vez más bonito. Sé que no todos los días serán perfectos, pero también sé que quiero vivirlos contigo, porque no busco una historia sin dificultades, sino una en la que, a pesar de ellas, <strong>nunca dejemos de elegirnos</strong>.<br><br>
+
+Quiero que encuentres en mí <strong>un lugar seguro</strong>, alguien con quien puedas contar, alguien que te abrace cuando el mundo parezca demasiado difícil y que te recuerde lo maravillosa que eres cuando tú misma llegues a olvidarlo. No quiero ser solamente alguien que te diga cuánto te ama, sino alguien que consiga hacerte sentirlo a través de sus pequeños detalles, de su paciencia, de su cariño y de cada uno de sus actos.<br><br>
+
+Si algo tengo claro esta Navidad, es que no necesito encontrar algo debajo del árbol para sentir que recibí uno de los regalos más bonitos de mi vida. <strong>Ese regalo eres tú</strong> y la oportunidad de compartir contigo momentos que, por pequeños que parezcan, terminan significando muchísimo para mí. No hay regalo que pueda compararse con poder abrazarte, verte sonreír y saber que estamos creando recuerdos que algún día miraremos con una sonrisa. Y si hay algo que quiero seguir haciendo, es llenar nuestra historia de momentos así, de esos que nos recuerden lo bonito que es habernos encontrado.<br><br>
+
+Quiero que cada lucecita de Navidad te recuerde lo mucho que <strong>mereces ser feliz</strong>, que cada estrella te acerque un poquito más a tus sueños y que cada abrazo te haga sentir todo el cariño que mereces recibir. Quiero regalarte toda la felicidad que esté en mis manos, darte uno de esos abrazos que hacen sentir que todo estará bien y recordarte, tantas veces como sea necesario, <strong>lo valiosa, maravillosa y especial que eres</strong>.<br><br>
+
+<strong>Gracias por existir</strong>, por ser tú, por permitirme conocerte y por darle un significado diferente a tantos pequeños momentos. Gracias por formar parte de mi vida y por convertirte en esa persona con quien quiero seguir descubriendo el mundo, viviendo nuevas experiencias y escribiendo muchísimas historias.<br><br>
+
+Mi amor, deseo de todo corazón que esta Navidad esté llena de paz, alegría y momentos bonitos. Que la vida te abrace con ternura, que <strong>nunca se apague esa luz tan tuya</strong> y que todos esos deseos que guardas en tu corazón encuentren poco a poco la manera de hacerse realidad.<br><br>
+
+<strong>Feliz Navidad, mi amor.</strong><br><br>
+
+<strong>Te amo muchísimo</strong>, más de lo que a veces mis palabras pueden expresar.<br><br>
+
+Tenerte en mi vida es una de las cosas más bonitas que me han pasado. Amo lo que somos, lo que hemos compartido y todo lo que poco a poco hemos construido. Me hace feliz saber que puedo llamarte mi amor y que tengo la fortuna de compartir contigo esta etapa tan especial de nuestras vidas. No cambiaría por nada la oportunidad de seguir a tu lado, descubrir nuevas facetas de ti y enamorarme cada día más de la persona maravillosa que eres.<br><br>
+
+<strong>Te elijo hoy, te seguiré eligiendo mañana</strong> y quiero seguir haciéndolo en cada uno de los días que compartamos.<br><br>
+
+Con todo mi amor.<br><br>
+
+<strong>ATTE Kevin</strong>
+</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<audio id="musica" loop>
+    <source src="liana.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+    const envoltura = document.querySelector(".envoltura-sobre");
+    const carta = document.querySelector(".carta");
+    const musica = document.getElementById("musica");
+
+    let abierto = false;
+
+    document.addEventListener("click", (e) => {
+
+        /* ABRIR SOBRE */
+        if (
+            !abierto &&
+            (
+                e.target.matches(".sobre") ||
+                e.target.matches(".solapa-derecha") ||
+                e.target.matches(".solapa-izquierda") ||
+                e.target.matches(".spider-sello")
+            )
+        ) {
+            musica.play().catch(() => {});
+
+            envoltura.classList.add("abierto");
+            envoltura.classList.add("desactivar-sobre");
+
+            setTimeout(() => {
+                carta.style.display = "block";
+                carta.classList.add("mostrar-carta");
+
+                setTimeout(() => {
+                    carta.classList.remove("mostrar-carta");
+                    carta.classList.add("abierta");
+                    abierto = true;
+                }, 500);
+            }, 1000);
+        }
+
+        /* CERRAR CARTA Y SOBRE */
+        else if (abierto) {
+            carta.classList.add("cerrando-carta");
+
+            setTimeout(() => {
+                carta.classList.remove("cerrando-carta");
+                carta.classList.remove("abierta");
+                carta.style.display = "none";
+
+                envoltura.classList.remove("abierto");
+                envoltura.classList.remove("desactivar-sobre");
+
+                abierto = false;
+            }, 500);
+        }
+    });
+
+    /* ❄️ NIEVE ❄️ */
+    const copos = ["❄", "❅", "❆"];
+
+    function crearNieve() {
+        const nieve = document.createElement("div");
+        nieve.className = "nieve";
+        nieve.innerHTML = copos[Math.floor(Math.random() * copos.length)];
+        nieve.style.left = Math.random() * window.innerWidth + "px";
+        nieve.style.animationDuration = 12 + Math.random() * 8 + "s";
+        nieve.style.fontSize = 8 + Math.random() * 8 + "px";
+        document.body.appendChild(nieve);
+
+        setTimeout(() => nieve.remove(), 20000);
+    }
+
+    setInterval(crearNieve, 600);
+</script>
+
+
+<div class="imagen-final">
+    <img src="pareja.jpg" alt="Navidad juntos">
+</div>
+
+
+
+</body>
+</html>
